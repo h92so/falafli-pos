@@ -15,7 +15,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preload" as="image" href="icons/hero.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Lalezar&display=swap" rel="stylesheet">
@@ -51,6 +50,13 @@ h1{margin:10px 0 0;font-size:clamp(54px,17vw,84px);line-height:1;color:var(--y);
 .stripes i{width:14px;height:34px;background:var(--y);transform:skewX(-22deg);border-radius:2px}
 .stripes b{width:70px}
 .flr i{width:10px;height:22px;background:var(--y);transform:skewX(-22deg)}.flr b{width:40px}
+header{padding:calc(18px + env(safe-area-inset-top)) 14px 6px}
+.sign{display:flex;align-items:center;justify-content:center;gap:16px;max-width:640px;margin:auto;padding:14px 18px;border-block:3px solid var(--y);background:linear-gradient(180deg,#151515,#0b0b0b)}
+.slogo{width:88px;height:88px;border-radius:50%;flex:none;box-shadow:0 0 0 3px var(--y),0 0 24px rgba(255,200,0,.35)}
+.sign h1{margin:0;font-size:clamp(40px,12vw,60px);line-height:1;color:var(--y);text-shadow:0 0 18px rgba(255,200,0,.3)}
+.sign .tagl{margin:4px 0 0;font-size:16px;text-align:start}
+.cat.np .hw{margin-top:18px}
+#nav{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 32px),transparent)}
 .promo{max-width:612px;margin:16px auto 0;width:calc(100% - 28px);background:var(--y);color:#141414;border-radius:20px;padding:12px 16px;display:flex;gap:12px;align-items:center;text-align:start;box-shadow:0 8px 24px rgba(255,200,0,.18)}
 .promo svg{width:30px;height:30px;flex:none}.promo b{display:block;font-size:20px}.promo small{font-weight:600;font-size:14px}
 .promo.dim{background:var(--k3);color:var(--ink);box-shadow:none;border:1px solid var(--line)}.promo.dim svg{color:var(--y)}
@@ -78,7 +84,7 @@ main{max-width:640px;margin:auto;padding:30px 14px 10px;display:grid;gap:20px}
 h2{margin:0;font-size:clamp(26px,7vw,32px);line-height:1.2}
 .stamp{position:absolute;top:14px;inset-inline-end:14px;z-index:3;width:96px;height:96px;border-radius:50%;display:grid;place-content:center;text-align:center;line-height:1.05;background:var(--y);color:#141414;border:3px solid #141414;box-shadow:0 0 0 3px var(--y),0 8px 18px rgba(0,0,0,.6);transform:rotate(-8deg)}
 .stamp b{font-size:26px;font-weight:800}.stamp small{font-size:14px;font-weight:700}
-.body{padding:16px 16px 20px}
+.body{padding:14px 12px 18px}
 .cap{font-weight:600;font-size:14px;color:var(--mute);text-align:center;margin:0 0 12px}
 ul{list-style:none;margin:0;padding:0}
 .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -86,12 +92,12 @@ ul{list-style:none;margin:0;padding:0}
 .th{flex:none;width:40px;height:40px;border-radius:12px;overflow:hidden;background:var(--k3);display:grid;place-items:center;color:var(--y)}
 .th img{width:100%;height:100%;object-fit:cover}.th svg{width:28px;height:28px}
 .nm{flex:1;line-height:1.3}.nm strong{font-size:20px;font-weight:700}
-.rows li{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid rgba(255,200,0,.12);min-height:62px}
+.rows li{display:flex;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid rgba(255,200,0,.12);min-height:62px}
 .rows li:last-child{border-bottom:0}
-.rows li i{flex:1 1 12px;min-width:8px;align-self:center;border-bottom:2px dotted rgba(255,200,0,.35);margin-top:8px}
+.rows li i{flex:1 1 0;min-width:0;align-self:center;border-bottom:2px dotted rgba(255,200,0,.35);margin-top:8px}
 .rows .nm{flex:0 1 auto}
 .chips+.rows{margin-top:14px;border-top:1px solid rgba(255,200,0,.25);padding-top:4px}
-.pp{flex:none;color:var(--y);font-weight:800;font-size:16px;border:1px solid var(--line);border-radius:99px;padding:2px 12px;min-width:76px;text-align:center;background:rgba(255,200,0,.06)}
+.pp{flex:none;color:var(--y);font-weight:800;font-size:16px;border:1px solid var(--line);border-radius:99px;padding:2px 10px;min-width:64px;text-align:center;background:rgba(255,200,0,.06)}
 .pp s{display:block;color:var(--mute);font-size:14px;font-weight:600;line-height:1}
 .tg{display:inline-block;font-size:14px;font-weight:800;border-radius:99px;padding:0 8px;background:#d93025;color:#fff;margin-inline-start:6px;vertical-align:2px}
 li.out{opacity:.5}li.out .tg{background:#555}
@@ -158,11 +164,7 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 <body>
 <div class="deco" aria-hidden="true" id="deco"></div>
 <header>
- <div class="hero"><img src="icons/hero.webp" alt="واجهة مطعم فلافلي" width="720" height="720" fetchpriority="high" decoding="async"></div>
- <h1 class="sr" id="nm">فلافلي</h1>
- <div class="menuw disp">المنيو</div>
- <p class="tagl">فلافل طازة كل يوم</p>
- <div class="stripes" aria-hidden="true"><i></i><i></i><b></b><i></i><i></i></div>
+ <div class="sign"><img class="slogo" id="hlogo" src="icons/logo.jpg" alt="" width="88" height="88" fetchpriority="high"><div><h1 class="disp" id="nm">فلافلي</h1><p class="tagl">فلافل طازة كل يوم</p></div></div>
  <div id="promos"></div>
 </header>
 <nav aria-label="الأقسام"><form id="sf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="ابحث بالمنيو…" aria-label="ابحث بالمنيو"></form><div id="nav"></div></nav>
@@ -218,18 +220,18 @@ const addB=i=>canOrder()&&!i.out?`<button class="add ${cart[i.id]?'has':''}" dat
 const tags=i=>`${i.was?'<span class="tg">عرض</span>':''}${i.out?'<span class="tg">خلص</span>':''}`;
 let io,rv;
 function render(){if(!M||!M.cats)return;
- const lg=safeImg(M.logo)||'icons/logo.jpg';$('#flogo').src=lg;
+ const lg=safeImg(M.logo)||'icons/logo.jpg';$('#flogo').src=lg;$('#hlogo').src=lg;
  $('#nm').textContent=M.name||'فلافلي';document.title='منيو '+(M.name||'فلافلي');
  const ps=(M.promos||[]).filter(p=>p.now);
  $('#promos').innerHTML=(M.hours&&M.hours.on&&!openNow(M.hours)?`<div class="promo">${sv(IC.clock||IC.bag)}<span><b>مسدودين هسه</b><small>نفتح الساعة ${esc(t12(M.hours.open))}${M.ordering?'، وقتها تگدر تطلب من هنا':''}</small></span></div>`:'')+ps.map(p=>`<div class="promo">${sv(IC.fire)}<span><b>عرض هسه: ${esc(p.name)}</b><small>${esc(p.desc)}</small></span></div>`).join('')+(M.loyalty&&canOrder()?`<div class="promo dim">${sv(IC.star)}<span><b>اجمع نقاط ويه كل طلب</b><small>كل ${nf(M.loyalty.per)} د.ع نقطة برقم تلفونك، وتنصرف خصم</small></span></div>`:'');
  const S=sections();
  $('#nav').innerHTML=S.map(s=>`<a href="#c-${esc(s.c.id)}">${safeSvg(s.ic)||sv(IC.ball)}${esc(s.c.name)}</a>`).join('');
  const FL='<div class="flr" aria-hidden="true"><i></i><i></i><b></b><i></i><i></i></div>';
- $('#menu').innerHTML=S.map(s=>{const ban=`<div class="ban">${s.photo?`<img src="${s.photo}" alt="" loading="lazy">`:art(s.c,s.ic)}${s.price?`<div class="stamp"><b>${nf(s.price)}</b><small>دينار</small></div>`:''}</div>`;
+ $('#menu').innerHTML=S.map(s=>{const ban=s.photo?`<div class="ban"><img src="${s.photo}" alt="" loading="lazy">${s.price?`<div class="stamp"><b>${nf(s.price)}</b><small>دينار</small></div>`:''}</div>`:'';
   const hd=`<div class="hw"><div class="hd">${safeSvg(s.ic)||sv(IC.ball)}<h2 class="disp">${esc(s.c.name)}</h2></div></div>`;
   const ch=s.chips.length?`<p class="cap">السعر موحّد ${nf(s.price)} دينار</p><ul class="chips">${s.chips.map(i=>`<li class="${i.out?'out':''}" data-k="${esc(norm(i.name))}">${thumb(i)}<span class="nm"><strong>${esc(i.name)}</strong>${tags(i)}</span>${addB(i)}</li>`).join('')}</ul>`:'';
   const rw=s.rows.length?`<ul class="rows">${s.rows.map(i=>`<li class="${i.out?'out':''}" data-k="${esc(norm(i.name))}">${thumb(i)}<span class="nm"><strong>${esc(i.name)}</strong>${tags(i)}</span><i></i><span class="pp">${i.was?`<s>${nf(i.was)}</s>`:''}${nf(i.price)}</span>${addB(i)}</li>`).join('')}</ul>`:'';
-  return `<section class="cat" id="c-${esc(s.c.id)}" data-k="${esc(norm(s.c.name))}">${ban}${hd}<div class="body">${ch}${rw}</div></section>`}).join(FL)||'<p class="cur">المنيو فارغ هسه</p>';
+  return `<section class="cat${s.photo?'':' np'}" id="c-${esc(s.c.id)}" data-k="${esc(norm(s.c.name))}">${ban}${hd}<div class="body">${ch}${rw}</div></section>`}).join(FL)||'<p class="cur">المنيو فارغ هسه</p>';
  const tel=(M.phone||'').replace(/[^\d+]/g,''),wa=tel.replace(/^\+?964/,'').replace(/^0/,'');
  $('#contact').innerHTML=`<div class="hw"><div class="hd">${sv(IC.tel)}<h2 class="disp">تواصل ويانا</h2></div></div>
  ${tel?`<div class="row"><span class="ic">${sv(IC.tel)}</span><span class="tx"><small>الهاتف</small><b class="ltr">${esc(M.phone)}</b></span><a class="btn" href="tel:${esc(tel)}">اتصال</a></div><div class="row"><span class="ic">${sv(IC.wa)}</span><span class="tx"><small>واتساب</small><b>اطلب أو اسأل</b></span><a class="btn" href="https://wa.me/964${esc(wa)}" target="_blank" rel="noopener">واتساب</a></div>`:''}
