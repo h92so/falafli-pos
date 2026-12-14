@@ -769,7 +769,9 @@ const types=()=>{const t=(CFG.types&&CFG.types.length?CFG.types:['مباشر','�
 const cart={lines:[],type:'',disc:0,discBy:'',fee:0,cust:null,note:'',editId:'',table:0};
 let curCat='all',calcOn=false;
 const todayOrders=()=>{const k=dayKey();return[...D.order.values()].filter(o=>o.day===k)};
-function nextNo(){return todayOrders().reduce((m,o)=>Math.max(m,o.no||0),0)+1}
+// #15: كل جهاز يگدر ياخذ مجموعة أرقام (1، 1001، 2001...) حتى جهازين بدون نت ما يطلعون نفس الرقم
+const noStart=()=>Math.max(1,+DEV.noStart||1);
+function nextNo(){const a=noStart(),b=a+999;const m=todayOrders().reduce((m,o)=>{const n=+o.no||0;return n>=a&&n<=b?Math.max(m,n):m},0);return m?m+1:a}
 function lineUnit(l){return l.price+(l.mods||[]).reduce((a,m)=>a+m.price,0)}
 function lineKey(l){return l.id+'|'+(l.mods||[]).map(m=>m.name).sort().join(',')+'|'+(l.note||'')}
 let topCache={t:0,ids:[]};
@@ -1688,6 +1690,7 @@ function renderSetup(){const s=CFG;
  <button class="b pri" id="ssave">حفظ</button></div>
  <div class="card"><h3>الطابعة والقاصة (لهذا الجهاز)</h3>
  <div class="fld"><label>طريقة الطباعة</label><div class="seg" id="spr">${[['system','AirPrint'],['star','Star PassPRNT'],['none','بدون']].map(([k,l])=>`<button class="${DEV.printer===k?'on':''}" data-p="${k}">${l}</button>`).join('')}</div></div>
+ <div class="fld"><label>أرقام الطلبات لهذا الجهاز</label><div class="seg" id="sno">${[[1,'من 1'],[1001,'من 1001'],[2001,'من 2001'],[3001,'من 3001']].map(([k,l])=>`<button class="${noStart()===k?'on':''}" data-n="${k}">${l}</button>`).join('')}</div><small>إذا عندك أكثر من جهاز يبيع، خلّي كل جهاز يبدي من رقم مختلف حتى الأرقام ما تتكرر لو انقطع النت.</small></div>
  <div class="fld"><label>عرض ورق الوصل</label><div class="seg" id="spa">${[[80,'80 ملم'],[58,'58 ملم']].map(([k,l])=>`<button class="${DEV.paper==k?'on':''}" data-w="${k}">${l}</button>`).join('')}</div></div>
  <button class="toggle" id="sdr"><span>فتح الدرج تلقائياً ويه وصل الدفع النقدي</span><span class="sw2 ${DEV.drawer?'on':''}"></span></button>
  <button class="toggle" id="sap"><span>طباعة الوصل تلقائياً بعد الدفع</span><span class="sw2 ${DEV.autoPrint?'on':''}"></span></button>
@@ -1718,6 +1721,7 @@ function renderSetup(){const s=CFG;
  $('#setup .mitems').onclick=e=>{const b=e.target.closest('[data-eu]');if(b)editUser(CFG.users.find(u=>u.id===b.dataset.eu))};
  g('#ssave',()=>{s.name=$('#sn').value.trim()||'مطعمي';s.addr=$('#sa').value.trim();s.phone=$('#sp').value.trim();s.footer=$('#sf').value.trim();saveCfg();renderTop();toast('انحفظت الإعدادات')});
  g('#spr',e=>{const b=e.target.closest('button');if(!b)return;DEV.printer=b.dataset.p;saveDev();renderSetup()});
+ g('#sno',e=>{const b=e.target.closest('button');if(!b)return;DEV.noStart=+b.dataset.n;saveDev();renderSetup();renderCart()});
  g('#spa',e=>{const b=e.target.closest('button');if(!b)return;DEV.paper=+b.dataset.w;saveDev();renderSetup()});
  g('#sdr',()=>{DEV.drawer=!DEV.drawer;saveDev();renderSetup()});
  g('#sap',()=>{DEV.autoPrint=!DEV.autoPrint;saveDev();renderSetup()});
