@@ -1,0 +1,13 @@
+:root{color-scheme:light}
+:root{--bg:#fff3c4;--panel:#fff;--panel2:#fffbea;--ink:#000;--muted:#222;--hair:#000}
+main{background:#fff3c4}
+.sell{gap:14px;padding:14px}
+.gridwrap,.cart{border:3px solid #000;border-radius:10px;box-shadow:6px 6px 0 #000;background:#fff}
+.catbar{padding:12px 14px 4px}.cat{background:#fff;border:3px solid #000;border-radius:8px;color:#000;box-shadow:3px 3px 0 #000}.cat.on{background:#f5c400}
+.tile:not(.add){background:#fff;color:#000;border:3px solid #000;border-radius:10px;box-shadow:5px 5px 0 #000}
+.tile:not(.add) svg{color:#000;background:var(--c);border:3px solid #000;border-radius:8px;padding:6px;width:58px;height:58px;color:#fff}
+.tile:not(.add) span{background:#f5c400;color:#000;border:2px solid #000;border-radius:6px;font-weight:900}
+.tile em{background:#000;color:#f5c400;border-radius:8px}
+.b.pri,#pay{border:3px solid #000!important;box-shadow:4px 4px 0 #000;border-radius:10px}
+.top{border-bottom:4px solid #f5c400}
+.tile{min-height:156px}.tile b{font-size:20px}

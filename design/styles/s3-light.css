@@ -1,0 +1,10 @@
+:root{color-scheme:light}
+:root{--bg:#f5f5f2;--panel:#fff;--panel2:#fafaf7;--ink:#111;--muted:#4a4a44;--hair:#e2e2dc}
+main{background:#f5f5f2}
+.cat{background:#fff;border:1.5px solid #e2e2dc;color:#111}.cat.on{background:#111;color:#f5c400;border-color:#111}
+.tile:not(.add){background:#fff;color:#111;border:1.5px solid #e6e6e0;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.05);border-inline-start:6px solid var(--c)}
+.tile:not(.add) svg{color:var(--c)}
+.tile:not(.add) span{background:#f5c400;color:#111;font-weight:800}
+.tile em{background:#111;color:#f5c400}
+.cart{background:#fff}.cfoot{background:#fff}
+.tile{min-height:156px}.tile b{font-size:20px}
