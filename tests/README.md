@@ -8,5 +8,5 @@ node tests/v12.js    # القاصة، المرتجع، التوصيل، الرج
 node tests/v12b.js   # المقسّم، سقف الدين، قفل الرمز، القفل التلقائي، ربط جهاز
 node tests/perf.js   # سرعة الضغط ويا 5 آلاف و30 ألف طلب
 node tests/v13.js    # أرقام الطلبات لكل جهاز
+node tests/v14.js    # الأنماط الأربعة + الحالي: خط 18، يبقى بعد إعادة الفتح
 ```
-- `v14.js`: 4 selectable screen styles (bento/glass/light/brutal) + current; checks 18px min, persistence, no JS errors.
