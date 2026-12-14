@@ -1,0 +1,13 @@
+:root{color-scheme:dark}
+:root{--bg:#0a0a0a;--panel:#151515;--panel2:#1e1e1e;--ink:#f4f4f0;--muted:#b9b9b0;--hair:#2a2a2a}
+main{background:#0a0a0a}.sell{gap:14px;padding:14px}
+.gridwrap,.cart{border-radius:26px;border:1px solid #262626}.cart{background:#151515}
+.catbar{padding:12px 14px 4px}.cat{background:#1a1a1a;border-color:#2a2a2a;border-radius:16px}.cat.on{background:#f5c400;color:#111;border-color:#f5c400}
+.grid{gap:14px;grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.tile:not(.add){background:#1b1b1b;color:#f4f4f0;border:1px solid #2c2c2c;border-radius:22px;box-shadow:none}
+.tile:not(.add) svg{color:var(--c);background:color-mix(in srgb,var(--c) 22%,#1b1b1b);border-radius:14px;padding:8px;width:56px;height:56px}
+.tile:not(.add) span{background:#f5c400;color:#111;font-weight:800}
+.grid .tile:nth-child(1){grid-column:span 2;min-height:150px}
+.tile em{background:#f5c400;color:#111}
+.cfoot{background:#151515}.sum.tot{color:#f5c400}
+.tile{min-height:156px}.tile b{font-size:20px}
