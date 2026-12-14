@@ -1098,7 +1098,7 @@ function renderSetup(){const s=CFG;
  <div class="fld"><label>شكل أزرار الأصناف</label><div class="seg" id="lti">${[['solid','ملوّن'],['soft','أبيض'],['line','فاتح']].map(([k,l])=>`<button class="${look().tile===k?'on':''}" data-t="${k}">${l}</button>`).join('')}</div></div>
  <div class="fld"><label>حجم أزرار الأصناف</label><div class="seg" id="lsz">${[['s','صغير'],['m','وسط'],['l','كبير']].map(([k,l])=>`<button class="${look().size===k?'on':''}" data-z="${k}">${l}</button>`).join('')}</div></div>
  <div class="fld"><label>شعار المطعم (يطلع فوك وبشاشة الدخول وبالوصل)</label><div class="photo">${logoHTML()}<button class="b" id="llg">${UI.image}${look().logo?'غيّر الشعار':'اختار صورة الشعار'}</button>${look().logo?`<button class="b danger" id="llgx">${UI.trash}رجّع الشعار الأصلي</button>`:''}</div></div>
- <small style="color:var(--muted)">أيقونة كل صنف (أشكال الفلافل والصمون وغيرها) أو صورته تتغير من صفحة المنيو ← تعديل.</small></div>
+ <button class="b" id="lrs" style="margin-bottom:10px">رجّع الشكل الأصلي</button><br><small style="color:var(--muted)">أيقونة كل صنف (أشكال الفلافل والصمون وغيرها) أو صورته تتغير من صفحة المنيو ← تعديل.</small></div>
  <div class="card"><h3>طريقة البيع</h3>
  <div class="fld"><label>أنواع الطلب اللي تطلع بشاشة البيع</label><div class="chips" id="lty">${TYPES_ALL.map(t=>`<button class="chip ${(CFG.types||[]).includes(t)?'on':''}" data-ty="${t}">${t}</button>`).join('')}</div><small>إذا السفري عدكم نفس التوصيل، خلي بس "مباشر" و"توصيل".</small></div>
  <button class="toggle" id="ltb"><span>الطاولات (للأكل داخل المطعم)</span><span class="sw2 ${CFG.tablesOn?'on':''}"></span></button>
@@ -1145,6 +1145,7 @@ function renderSetup(){const s=CFG;
  g('#lsz',e=>{const b=e.target.closest('button');if(b)setLook('size',b.dataset.z)});
  g('#llg',()=>pickImage(256,d=>setLook('logo',d)));
  g('#llgx',()=>setLook('logo',''));
+ g('#lrs',()=>{CFG.look=Object.assign(look(),{palette:'green',tile:'solid',size:'m'});saveCfg();renderTop();renderSetup();toast('رجع الشكل الأصلي')});
  g('#lty',e=>{const b=e.target.closest('[data-ty]');if(!b)return;const t=b.dataset.ty,c=new Set(CFG.types||[]);if(c.has(t)){if(c.size<2){toast('لازم يبقى نوع واحد على الأقل');return}c.delete(t)}else c.add(t);CFG.types=TYPES_ALL.filter(x=>c.has(x));saveCfg();resetCart();renderSetup()});
  g('#ltb',()=>{CFG.tablesOn=!CFG.tablesOn;saveCfg();resetCart();renderSetup()});
  g('#ltc',async()=>{const v=await numpad('عدد الطاولات',CFG.tableCount||10,[4,6,8,10,12,16,20]);if(v!==null&&v>0){CFG.tableCount=Math.min(60,Math.round(v));saveCfg();renderSetup()}});
