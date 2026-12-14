@@ -51,13 +51,21 @@ h1{margin:10px 0 0;font-size:clamp(54px,17vw,84px);line-height:1;color:var(--y);
 .stripes b{width:70px}
 .flr i{width:10px;height:22px;background:var(--y);transform:skewX(-22deg)}.flr b{width:40px}
 header{padding:calc(18px + env(safe-area-inset-top)) 14px 6px}
-.sign{display:flex;align-items:center;justify-content:center;gap:16px;max-width:640px;margin:auto;padding:14px 18px;border-block:3px solid var(--y);background:linear-gradient(180deg,#151515,#0b0b0b)}
 .slogo{width:88px;height:88px;border-radius:50%;flex:none;box-shadow:0 0 0 3px var(--y),0 0 24px rgba(255,200,0,.35)}
-.sign h1{margin:0;font-size:clamp(40px,12vw,60px);line-height:1;color:var(--y);text-shadow:0 0 18px rgba(255,200,0,.3)}
-.sign .mgr{margin:2px 0 0;font-size:14px;font-weight:700;color:var(--y);text-align:start}
-.sign .tagl{margin:4px 0 0;font-size:16px;text-align:start}
 .cat.np .hw{margin-top:18px}
 #nav{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 32px),transparent)}
+header{padding:calc(26px + env(safe-area-inset-top)) 14px 4px;background:radial-gradient(60% 46% at 50% 26%,rgba(255,200,0,.22),transparent 70%)}
+.crest{max-width:640px;margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+.crest .slogo{width:128px;height:128px;border-radius:50%;box-shadow:0 0 0 4px #0b0b0b,0 0 0 7px var(--y),0 0 44px rgba(255,200,0,.45)}
+.crest h1{margin:14px 0 0;font-size:clamp(56px,17vw,80px);line-height:1;color:var(--y);text-shadow:0 0 26px rgba(255,200,0,.35),0 3px 0 #000}
+.crest .tagl{margin:8px 0 0;font-size:16px;color:var(--ink)}
+.crest .mgr{margin:6px 0 0;font-size:14px;font-weight:700;color:var(--mute)}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto 0;width:100%}
+.orn::before,.orn::after{content:"";height:1px;flex:0 1 96px;background:linear-gradient(90deg,transparent,var(--y),transparent)}
+.orn b{width:8px;height:8px;background:var(--y);transform:rotate(45deg);box-shadow:0 0 8px rgba(255,200,0,.6)}
+.orn b:nth-child(2){width:12px;height:12px;border-radius:50%;transform:none}
+.flr.orn{margin:2px auto}
+.dm{flex:none;width:8px;height:8px;margin-inline:6px 2px;background:var(--y);transform:rotate(45deg);box-shadow:0 0 6px rgba(255,200,0,.5)}
 .promo{max-width:612px;margin:16px auto 0;width:calc(100% - 28px);background:var(--y);color:#141414;border-radius:20px;padding:12px 16px;display:flex;gap:12px;align-items:center;text-align:start;box-shadow:0 8px 24px rgba(255,200,0,.18)}
 .promo svg{width:30px;height:30px;flex:none}.promo b{display:block;font-size:20px}.promo small{font-weight:600;font-size:14px}
 .promo.dim{background:var(--k3);color:var(--ink);box-shadow:none;border:1px solid var(--line)}.promo.dim svg{color:var(--y)}
@@ -165,7 +173,7 @@ label{display:block;font-weight:700;margin:12px 0 6px}
 <body>
 <div class="deco" aria-hidden="true" id="deco"></div>
 <header>
- <div class="sign"><img class="slogo" id="hlogo" src="icons/logo.jpg" alt="" width="88" height="88" fetchpriority="high"><div><h1 class="disp" id="nm">فلافلي</h1><p class="tagl">فلافل طازة كل يوم</p><p class="mgr">بإدارة سرمد عبد المنذر</p></div></div>
+ <div class="crest"><img class="slogo" id="hlogo" src="icons/logo.jpg" alt="" width="128" height="128" fetchpriority="high"><h1 class="disp" id="nm">فلافلي</h1><p class="tagl">فلافل طازة كل يوم</p><div class="orn" aria-hidden="true"><b></b><b></b><b></b></div><p class="mgr">بإدارة سرمد عبد المنذر</p></div>
  <div id="promos"></div>
 </header>
 <nav aria-label="الأقسام"><form id="sf" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="ابحث بالمنيو…" aria-label="ابحث بالمنيو"></form><div id="nav"></div></nav>
@@ -212,7 +220,7 @@ function sections(){const its=(M.items||[]).filter(i=>i&&i.id);return(M.cats||[]
  const uni=cnt[mp]>=3&&cnt[mp]/ci.length>=.6&&!ci.some(i=>i.was&&i.price===mp);
  const photo=ci.find(i=>safeImg(i.img));
  return{c,ic:(ci.find(i=>safeSvg(i.icon))||{}).icon||'',photo:photo?safeImg(photo.img):'',price:uni?mp:0,chips:uni?ci.filter(i=>i.price===mp):[],rows:uni?ci.filter(i=>i.price!==mp):ci}}).filter(Boolean)}
-const thumb=i=>{const im=safeImg(i.img),ic=safeSvg(i.icon);return `<span class="th">${im?`<img src="${im}" alt="" loading="lazy">`:ic}</span>`};
+const thumb=i=>{const im=safeImg(i.img);return im?`<span class="th"><img src="${im}" alt="" loading="lazy"></span>`:'<span class="dm" aria-hidden="true"></span>'};
 const hm=x=>{const[a,b]=String(x||'').split(':').map(Number);return(a||0)*60+(b||0)};
 const openNow=h=>{if(!h||!h.on)return true;const d=new Date();const t=d.getHours()*60+d.getMinutes(),o=hm(h.open),c=hm(h.close);if(o===c)return true;return o<c?t>=o&&t<c:t>=o||t<c};
 const t12=x=>{const m=hm(x),h=Math.floor(m/60)%24,mi=m%60;return((h%12)||12)+(mi?':'+String(mi).padStart(2,'0'):'')+(h<12?' الصبح':h<17?' الظهر':' المسا')};
@@ -227,17 +235,17 @@ function render(){if(!M||!M.cats)return;
  $('#promos').innerHTML=(M.hours&&M.hours.on&&!openNow(M.hours)?`<div class="promo">${sv(IC.clock||IC.bag)}<span><b>مسدودين هسه</b><small>نفتح الساعة ${esc(t12(M.hours.open))}${M.ordering?'، وقتها تگدر تطلب من هنا':''}</small></span></div>`:'')+ps.map(p=>`<div class="promo">${sv(IC.fire)}<span><b>عرض هسه: ${esc(p.name)}</b><small>${esc(p.desc)}</small></span></div>`).join('')+(M.loyalty&&canOrder()?`<div class="promo dim">${sv(IC.star)}<span><b>اجمع نقاط ويه كل طلب</b><small>كل ${nf(M.loyalty.per)} د.ع نقطة برقم تلفونك، وتنصرف خصم</small></span></div>`:'');
  const S=sections();
  $('#nav').innerHTML=S.map(s=>`<a href="#c-${esc(s.c.id)}">${safeSvg(s.ic)||sv(IC.ball)}${esc(s.c.name)}</a>`).join('');
- const FL='<div class="flr" aria-hidden="true"><i></i><i></i><b></b><i></i><i></i></div>';
+ const FL='<div class="flr orn" aria-hidden="true"><b></b><b></b><b></b></div>';
  $('#menu').innerHTML=S.map(s=>{const ban=s.photo?`<div class="ban"><img src="${s.photo}" alt="" loading="lazy">${s.price?`<div class="stamp"><b>${nf(s.price)}</b><small>دينار</small></div>`:''}</div>`:'';
   const hd=`<div class="hw"><div class="hd">${safeSvg(s.ic)||sv(IC.ball)}<h2 class="disp">${esc(s.c.name)}</h2></div></div>`;
   const ch=s.chips.length?`<p class="cap">السعر موحّد ${nf(s.price)} دينار</p><ul class="chips">${s.chips.map(i=>`<li class="${i.out?'out':''}" data-k="${esc(norm(i.name))}">${thumb(i)}<span class="nm"><strong>${esc(i.name)}</strong>${tags(i)}</span>${addB(i)}</li>`).join('')}</ul>`:'';
   const rw=s.rows.length?`<ul class="rows">${s.rows.map(i=>`<li class="${i.out?'out':''}" data-k="${esc(norm(i.name))}">${thumb(i)}<span class="nm"><strong>${esc(i.name)}</strong>${tags(i)}</span><i></i><span class="pp">${i.was?`<s>${nf(i.was)}</s>`:''}${nf(i.price)}</span>${addB(i)}</li>`).join('')}</ul>`:'';
   return `<section class="cat${s.photo?'':' np'}" id="c-${esc(s.c.id)}" data-k="${esc(norm(s.c.name))}">${ban}${hd}<div class="body">${ch}${rw}</div></section>`}).join(FL)||'<p class="cur">المنيو فارغ هسه</p>';
- const PH=M.phone||'0770 013 0863';const tel=PH.replace(/[^\d+]/g,''),wa=tel.replace(/^\+?964/,'').replace(/^0/,'');const ADDR=M.addr||'قرب مطعم أسماك الدكتور',MAPQ=M.addr||'مطعم أسماك الدكتور العمارة';
+ const PH=M.phone||'0770 013 0863';const tel=PH.replace(/[^\d+]/g,''),wa=tel.replace(/^\+?964/,'').replace(/^0/,'');const ADDR=M.addr||'العمارة، كورنيش الإسكان، قرب مطعم أسماك الدكتور',MAPQ=M.addr||'مطعم أسماك الدكتور العمارة';
  $('#contact').innerHTML=`<div class="hw"><div class="hd">${sv(IC.tel)}<h2 class="disp">تواصل ويانا</h2></div></div>
  <div class="row"><span class="ic">${sv(IC.user)}</span><span class="tx"><small>الإدارة</small><b>${esc(M.mgr||'سرمد عبد المنذر')}</b></span></div>
  ${tel?`<div class="row"><span class="ic">${sv(IC.tel)}</span><span class="tx"><small>الهاتف</small><b class="ltr">${esc(PH)}</b></span><a class="btn" href="tel:${esc(tel)}">اتصال</a></div><div class="row"><span class="ic">${sv(IC.wa)}</span><span class="tx"><small>واتساب</small><b>اطلب أو اسأل</b></span><a class="btn" href="https://wa.me/964${esc(wa)}" target="_blank" rel="noopener">واتساب</a></div>`:''}
- <div class="row"><span class="ic">${sv(IC.pin)}</span><span class="tx"><small>الموقع</small><b>${esc(ADDR)}</b></span><a class="btn" href="https://maps.google.com/?q=${encodeURIComponent(MAPQ)}" target="_blank" rel="noopener">الخريطة</a></div>
+ <div class="row"><span class="ic">${sv(IC.pin)}</span><span class="tx"><small>الموقع</small><b>${esc(ADDR)}</b></span><a class="btn" href="${M.addr?'https://maps.google.com/?q='+encodeURIComponent(MAPQ):'https://www.google.com/maps?cid=6081693785104435982'}" target="_blank" rel="noopener">الخريطة</a></div>
  ${M.hours&&M.hours.on?`<div class="row"><span class="ic">${sv(IC.clock||IC.bag)}</span><span class="tx"><small>الدوام</small><b>من ${esc(t12(M.hours.open))} لـ ${esc(t12(M.hours.close))}</b></span></div>`:''}${canOrder()?`<div class="row"><span class="ic">${sv(IC.bag)}</span><span class="tx"><small>الطلب</small><b>اضغط + على أي صنف واطلب ${M.delivery?'توصيل أو استلام':'استلام'}</b></span></div>`:''}`;
  $('#contact').classList.remove('hide');
  watch();filter();reveal();bar()}
