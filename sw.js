@@ -1,5 +1,5 @@
 // كاشير فلافلي: يجيب آخر نسخة من النت دائماً، وإذا ماكو نت يشتغل من النسخة المحفوظة
-const C='falafli-v1';
+const C='falafli-v2';
 const CORE=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
