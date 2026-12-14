@@ -19,11 +19,11 @@ colors:
 typography:
   label:
     fontFamily: IBM Plex Sans Arabic
-    fontSize: 14px
+    fontSize: 18px
     fontWeight: 600
   body:
     fontFamily: IBM Plex Sans Arabic
-    fontSize: 16px
+    fontSize: 18px
     fontWeight: 400
     lineHeight: 1.45
     fontFeature: tnum
@@ -101,7 +101,7 @@ Mode: Operate (cashier, reports, settings). The customer QR menu (menu.html) is 
 Key rules:
 - Arabic RTL first. Use logical properties (`inset-inline-*`, `margin-inline-*`), never left/right for layout.
 - Works offline exactly like online. Design never waits on the network: status is shown, never blocking.
-- Big and clear. Nothing under 14px; 14px only for tags and badges.
+- Big and clear. Nothing under 18px on iPad (v12, Hussein's rule). Phone layout (under 760px) may drop to 14px where space runs out. Receipts keep their own print sizes.
 
 ## Colors
 
@@ -130,8 +130,8 @@ Key rules:
 One family: IBM Plex Sans Arabic (system Arabic fallback when offline). Numbers use tabular figures.
 
 ### Hierarchy
-- **Label** (600, 14px): tags, badges, time stamps on order rows. Nothing else.
-- **Body** (400–700, 16px): buttons, inputs, list text, KPI labels, cart extras, table headers.
+- **Label** (600, 18px): tags, badges, time stamps on order rows. Nothing else.
+- **Body** (400–700, 18px): buttons, inputs, list text, KPI labels, cart extras, table headers.
 - **Title** (700, 20px): item names on tiles, dialog titles, card headings, quantity, phone-sized numbers.
 - **Headline** (700, 26px): page titles, cart total, KPI values.
 - **Display** (700, 32/40px): amount due, change to give back, hero KPIs, customer-facing screen. 52px only on the customer display's "ready" numbers.
@@ -157,7 +157,7 @@ Radius 10 (small chips), 14 (buttons, inputs, rows), 18 (tiles, cards), 22 (dial
 
 - **Buttons:** 48px tall (44px small, 64px big), same height across a row. One yellow button per area. Secondary actions are quiet panel-2 buttons; a group of secondary actions sits in a 2-column grid under the primary.
 - **Item tile:** colour block, line icon or photo, name at 20px, price pill. Count badge pops in when added. Sold out shows the word "خلص" plus reduced opacity.
-- **Cart line:** name 16px bold, unit price + "+ إضافات" link at 16px, 44px quantity buttons.
+- **Cart line:** name 18px bold, unit price + "+ إضافات" link at 18px, 44px quantity buttons.
 - **KPI cards:** reports lead with 3 hero cards (net sales in black, expenses, net profit); the rest are smaller below. Zero values turn muted so real numbers stand out.
 - **Segmented control:** for choosing one of a few (order type, payment method, range, tabs); scrolls on phone, never squeezes text.
 - **Dialogs:** open with a 200ms rise + fade. Close button 44px.
@@ -169,7 +169,7 @@ Radius 10 (small chips), 14 (buttons, inputs, rows), 18 (tiles, cards), 22 (dial
 
 ## Do's and Don'ts
 
-- Do keep every control at least 44px and every text at least 14px.
+- Do keep every control at least 44px and every text at least 18px (iPad).
 - Do pair every status colour with a word.
 - Do show pictures (screenshots) when presenting a design to Hussein.
 - Don't use `transition: all`, gradient text, side-stripe borders or emoji as icons.
