@@ -487,6 +487,7 @@ input,textarea{caret-color:var(--acc)}
 const I={
 falafel:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="16" cy="28" r="9"/><circle cx="32" cy="28" r="9"/><circle cx="24" cy="15" r="9"/><path d="M13 26h.01M18 31h.01M29 26h.01M34 31h.01M22 13h.01M26 17h.01"/></svg>',
 samoon:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M5 24c0-6 8-10 19-10s19 4 19 10-8 10-19 10S5 30 5 24z"/><path d="M8 24c5 3 11 4 16 4s11-1 16-4" stroke-linecap="round"/><circle cx="17" cy="23" r="2.5"/><circle cx="27" cy="23" r="2.5"/></svg>',
+burger:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M7 20c0-7 7-12 17-12s17 5 17 12z"/><path d="M18 14h.01M25 12.5h.01M31 15h.01"/><path d="M6 26c3-2 6 2 9 0s6 2 9 0 6 2 9 0 6 2 9 0"/><path d="M7 32h34v2c0 4-3 6-7 6H14c-4 0-7-2-7-6z"/></svg>',
 wrap:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M10 38 30 8l10 6-22 28z"/><path d="M30 8c4 0 9 3 10 6M14 32l14 4" stroke-linecap="round"/><circle cx="26" cy="20" r="2.5"/><circle cx="21" cy="27" r="2.5"/></svg>',
 plate:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="24" cy="30" rx="20" ry="9"/><circle cx="17" cy="25" r="4.5"/><circle cx="27" cy="25" r="4.5"/><circle cx="22" cy="19" r="4.5"/><path d="M33 22l6-5" stroke-linecap="round"/></svg>',
 fries:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M12 22h24l-3 20H15z"/><path d="M16 22V8M21 22V5M26 22V7M31 22V9M36 22l1-9M12 22l-1-8"/></svg>',
@@ -615,6 +616,21 @@ mods:[{id:'m1',name:'بدون طماطة',price:0,cats:['c1']},{id:'m2',name:'ب
 {id:'m7',name:'خبز بدل صمون',price:0,cats:['c1']},{id:'m8',name:'بدون ثلج',price:0,cats:['c4']}],
 users:[],stock:[],types:['مباشر','توصيل'],tablesOn:false,tableCount:10,look:{palette:'falafli',tile:'solid',size:'m',logo:''},brandV:1,lockMin:10,lockV:1,promos:[],suppliers:[],loyalty:{on:false,per:1000,val:50,min:20},web:{on:false},displayOn:false,kitchenOn:false,ownerWa:'',hours:{on:false,open:'11:00',close:'01:00'},gcid:'',workers:[],maint:[{id:'m1',name:'تبديل زيت القلاية',every:3,last:0},{id:'m2',name:'تنظيف القلاية والشفاط',every:7,last:0},{id:'m3',name:'فحص قناني الغاز والصوندات',every:14,last:0},{id:'m4',name:'تنظيف الثلاجة',every:7,last:0}],drivers:[],etaMin:30,
 quickExp:[{name:'زيت',cat:'مواد خام'},{name:'غاز',cat:'غاز'},{name:'صمون وخبز',cat:'مواد خام'},{name:'حمص',cat:'مواد خام'},{name:'خضرة',cat:'مواد خام'},{name:'أكياس وعلب',cat:'مواد خام'},{name:'ثلج',cat:'مواد خام'},{name:'مولدة',cat:'كهرباء ومولدة'},{name:'نقل وتوصيل',cat:'أخرى'}]});
+// v15: المنيو الرسمي (صورة حسين 2026-12-30). ينطبق مرة وحدة على كل جهاز: يضيف الأصناف الخمسة، ويخفي (ما يحذف) الأصناف التجريبية
+// اللي بعدها بنفس الاسم والسعر الأصلي. أي صنف حسين عدّله أو ضافه يبقى مثل ما هو. الطلبات المسجلة ما تنلمس (أسماءها وأسعارها محفوظة بيها).
+const MENU_V=1,MENU_CATS=[{id:'mc1',name:'فلافل',color:'#1f7a4d'},{id:'mc2',name:'بركر',color:'#c2561a'}],
+MENU_ITEMS=[{id:'n1',cat:'mc1',name:'لفة فلافل',price:500,icon:'samoon'},{id:'n2',cat:'mc1',name:'فلافل صاج',price:1000,icon:'wrap'},
+{id:'n3',cat:'mc2',name:'بركر كلاسك',price:2000,icon:'burger'},{id:'n4',cat:'mc2',name:'بركر بالجبن',price:2500,icon:'burger'},{id:'n5',cat:'mc2',name:'وجبة بركر',price:2500,icon:'combo'}];
+function applyMenu(){if((CFG.menuV||0)>=MENU_V)return false;
+ const def=DEFCFG(),same=i=>def.items.some(d=>d.id===i.id&&d.name===i.name&&d.price===i.price),norm=x=>String(x||'').replace(/ه(?=\s|$)/g,'ة').replace(/\s+/g,' ').trim();
+ CFG.items.forEach(i=>{if(same(i))i.hidden=true});
+ const add=MENU_ITEMS.filter(n=>{const e=CFG.items.find(i=>norm(i.name)===norm(n.name));if(e){e.price=n.price;e.hidden=false}return !e}).map(n=>({...n,hidden:false,recipe:[]}));
+ CFG.items=[...add,...CFG.items];
+ CFG.cats=[...MENU_CATS.filter(c=>add.some(i=>i.cat===c.id)&&!CFG.cats.some(x=>x.id===c.id)).map(c=>({...c})),...CFG.cats];
+ (CFG.mods||[]).forEach(m=>{const d=def.mods.find(x=>x.id===m.id&&x.name===m.name);if(d&&['m1','m2','m3','m4'].includes(m.id)&&m.cats&&m.cats.length)m.cats=[...new Set([...m.cats,'mc1','mc2'])]});
+ CFG.menuV=MENU_V;
+ if(DEV.key)saveCfg();else LS.set('f2-cfg',CFG);
+ return true}
 const DEFDEV=()=>({key:'',rev:0,devName:'',printer:'system',paper:80,drawer:true,autoPrint:false,kitchenPrint:true,shiftId:'',lastSync:0});
 let CFG=LS.get('f2-cfg',null), DEV=Object.assign(DEFDEV(),LS.get('f2-dev',{}));
 const D={order:new Map(),shift:new Map(),expense:new Map(),cpay:new Map(),drawer:new Map(),att:new Map(),log:new Map()};
@@ -658,6 +674,7 @@ async function pull(){
    }
    const more=rows.length>=1000;DEV.rev=max;saveDev();if(!more)break;
   }
+  if(applyMenu())changed=true;
   DEV.lastSync=Date.now();saveDev();setSync(OUT.length?'busy':'ok');
  }catch(e){lastErr=String(e.message||e);setSync('off')}
  pulling=false;
@@ -852,7 +869,8 @@ function topItems(){if(Date.now()-topCache.t<60000)return topCache.ids;const sin
  const ids=Object.entries(m).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).filter(id=>CFG.items.some(i=>i.id===id&&!i.hidden)).slice(0,12);topCache={t:Date.now(),ids};return ids}
 const isOut=i=>!!i.out&&i.out===dayKey();
 function renderCats(){const top=topItems();if(curCat==='top'&&top.length<3)curCat='all';
- const cs=[...(top.length>=3?[{id:'top',name:'★ الأكثر طلباً',color:'#a8520f'}]:[]),{id:'all',name:'الكل',color:'var(--bar)'},...CFG.cats];
+ const vc=CFG.cats.filter(c=>CFG.items.some(i=>i.cat===c.id&&!i.hidden)||!CFG.items.some(i=>i.cat===c.id));if(curCat!=='all'&&curCat!=='top'&&!vc.some(c=>c.id===curCat))curCat='all';
+ const cs=[...(top.length>=3?[{id:'top',name:'★ الأكثر طلباً',color:'#a8520f'}]:[]),{id:'all',name:'الكل',color:'var(--bar)'},...vc];
  $('#cats').innerHTML=cs.map(c=>`<button class="cat ${!calcOn&&curCat===c.id?'on':''}" style="--c:${c.color}" data-c="${c.id}"><i></i>${esc(c.name)}</button>`).join('');
  $('#phoneBtn').innerHTML=UI.phone+'<span>طلب هاتفي</span>';$('#phoneBtn').style.display=TYPES_ALL.includes('توصيل')?'':'none';
  const cb=$('#calcBtn');cb.className='cat calc'+(calcOn?' on':'');cb.innerHTML=UI.calc+'<span>الحاسبة</span>';
@@ -1701,7 +1719,7 @@ function pubData(){const L=look(),p=PALETTES[L.palette]||PALETTES.green;
  const vis=CFG.items.filter(i=>!i.hidden),used=new Set(vis.map(i=>i.cat));let budget=240000;
  const items=vis.map(i=>{let img='';if(i.img&&i.img.length<budget){img=i.img;budget-=i.img.length}
   const pp=promoFor(i);return {id:i.id,name:i.name,en:i.en||'',price:promoPrice(i),was:pp?i.price:0,promo:pp?pp.name:'',cat:i.cat,icon:img?'':(I[i.icon]||I.falafel),img,out:stockOut(i)||isOut(i),mods:(CFG.mods||[]).filter(m=>(m.cats||[]).includes(i.cat)&&m.price>0).map(m=>({name:m.name,price:m.price}))}});
- return {v:1,at:CFG.at||Date.now(),name:CFG.name,phone:CFG.phone||'',addr:CFG.addr||'',logo:L.logo&&L.logo.length<60000?L.logo:'',bar:p[1],pri:p[2],
+ return {v:1,mv:CFG.menuV||0,at:CFG.at||Date.now(),name:CFG.name,phone:CFG.phone||'',addr:CFG.addr||'',logo:L.logo&&L.logo.length<60000?L.logo:'',bar:p[1],pri:p[2],
   hours:CFG.hours&&CFG.hours.on?{on:true,open:CFG.hours.open,close:CFG.hours.close}:null,delivery:(CFG.types||[]).includes('توصيل'),ordering:!!(CFG.web&&CFG.web.on),loyalty:LOY().on?{per:LOY().per,val:LOY().val}:null,promos:(CFG.promos||[]).filter(p=>p.on).map(p=>({name:p.name,desc:promoDesc(p),now:promoOn(p)})),cats:CFG.cats.filter(c=>used.has(c.id)).map(c=>({id:c.id,name:c.name,color:c.color})),items}}
 function schedulePublish(ms){clearTimeout(pubT);if(DEV.key)pubT=setTimeout(publishMenu,ms||1500)}
 async function publishMenu(){if(!DEV.key)return;if(!navigator.onLine){pubState='err';return schedulePublish(15000)}
@@ -1932,6 +1950,7 @@ async function boot(){
   LS.set('f2-cfg',CFG)}
  CFG=Object.assign(DEFCFG(),CFG);CFG.look=look();if(!CFG.brandV){CFG.brandV=1;CFG.look.palette='falafli';LS.set('f2-cfg',CFG)}if(!Array.isArray(CFG.types)||!CFG.types.length)CFG.types=['مباشر','توصيل'];
  if(!CFG.lockV){CFG.lockV=1;if(!(+CFG.lockMin))CFG.lockMin=10;LS.set('f2-cfg',CFG)}
+ if(!DEV.key)applyMenu(); // الجهاز المتزامن ينتظر أول سحب، حتى ما يغطي على تعديل أحدث بالسحابة
  applyLook();
  if(!DEV.devId){DEV.devId=rnd(8);saveDev()}
  if(!DEV.kpV){DEV.kpV=1;DEV.kitchenPrint=true;saveDev()}

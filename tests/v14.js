@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');
 const ok=(c,m)=>{console.log((c?'✅ ':'❌ ')+m);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1180,height:820},deviceScaleFactor:2});await ctx.route(/^(?!http:\/\/localhost)/,r=>r.abort());
-const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('http://localhost:8765/index.html');await p.waitForTimeout(700);
+const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));await p.goto('http://localhost:8765/index.html');await p.waitForTimeout(700);await require('./sample')(p);
 for(const i of ['i1','i1','i7','i14'])await p.click(`[data-i="${i}"]`);
 for(const st of ['bento','glass','light','brutal','']){
  await p.click('#nav [data-v="setup"]');await p.waitForTimeout(300);await p.click(`#lst [data-s="${st}"]`);await p.waitForTimeout(250);
