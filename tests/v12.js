@@ -5,7 +5,7 @@ const pushed=[];let rpcCalls=0;
 await ctx.route(/^(?!http:\/\/localhost)/,async r=>{const u=r.request().url();if(/\/rest\/v1\/rpc\//.test(u)){rpcCalls++;const fn=u.split('/').pop();const body=JSON.parse(r.request().postData()||'{}');if(fn==='pos_push')pushed.push(...body.p_docs);
   return r.fulfill({status:200,contentType:'application/json',body:fn==='pos_pull'?'[]':'{}'})}return r.abort()});
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.goto('http://localhost:8765/index.html');await p.waitForTimeout(700);
+await p.goto('http://localhost:8765/index.html');await p.waitForTimeout(700);await require('./sample')(p);
 await p.evaluate(()=>{const c=JSON.parse(localStorage.getItem('f2-cfg'));const d=new Date();const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
  c.promos=[{id:'p1',name:'عرض',pct:50,cats:['c1'],items:[],days:[],from:'00:00',to:'23:59',on:true}];c.items.find(i=>i.id==='i2').out=k;localStorage.setItem('f2-cfg',JSON.stringify(c))});
 await p.reload();await p.waitForTimeout(700);

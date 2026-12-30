@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>منيو فلافلي</title>
 <meta name="theme-color" content="#0b0b0b">
-<meta name="description" content="منيو مطعم فلافلي: سندويشات فلافل، صحون، مقبلات ومشروبات. شوف الأسعار واطلب مباشرة.">
+<meta name="description" content="منيو مطعم فلافلي: لفة فلافل، فلافل صاج، بركر ووجبات. شوف الأسعار.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="منيو فلافلي">
 <meta property="og:description" content="فلافل طازة كل يوم · شوف المنيو واطلب">
@@ -309,10 +309,14 @@ async function status(id){clearTimeout(stT);$('#sheet').classList.add('on');if(r
  bindRate(id);
  if(st!=='done'&&st!=='no')stT=setTimeout(()=>{if($('#sheet').classList.contains('on'))status(id)},6000)}
 try{const my=JSON.parse(localStorage.getItem('fm-orders')||'[]');const last=my[my.length-1];if(last&&Date.now()-last.t<2*3600e3)setTimeout(()=>status(last.id),900)}catch(e){}
-const use=d=>{M=d;render()};
+// المنشور القديم (قبل v15) بيه أصناف وأسعار تجريبية: نعرض المنيو الرسمي لحد ما ينفتح الكاشير وينشر الجديد (mv)
+const IW='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M10 38 30 8l10 6-22 28z"/><path d="M30 8c4 0 9 3 10 6M14 32l14 4" stroke-linecap="round"/><circle cx="26" cy="20" r="2.5"/><circle cx="21" cy="27" r="2.5"/></svg>',IS='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M5 24c0-6 8-10 19-10s19 4 19 10-8 10-19 10S5 30 5 24z"/><path d="M8 24c5 3 11 4 16 4s11-1 16-4" stroke-linecap="round"/><circle cx="17" cy="23" r="2.5"/><circle cx="27" cy="23" r="2.5"/></svg>',IB='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M7 20c0-7 7-12 17-12s17 5 17 12z"/><path d="M18 14h.01M25 12.5h.01M31 15h.01"/><path d="M6 26c3-2 6 2 9 0s6 2 9 0 6 2 9 0 6 2 9 0"/><path d="M7 32h34v2c0 4-3 6-7 6H14c-4 0-7-2-7-6z"/></svg>',IK='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M6 20h24v20H6z"/><path d="M6 26h24"/><path d="M34 14h8l-2 26h-4z"/><path d="M38 14l2-8"/><path d="M10 20c0-6 4-10 8-10s8 4 8 10"/></svg>';
+const OFFICIAL={cats:[{id:'mc1',name:'فلافل',color:'#1f7a4d'},{id:'mc2',name:'بركر',color:'#c2561a'}],items:[['n1','mc1','لفة فلافل',500,IS],['n2','mc1','فلافل صاج',1000,IW],['n3','mc2','بركر كلاسك',2000,IB],['n4','mc2','بركر بالجبن',2500,IB],['n5','mc2','وجبة بركر',2500,IK]].map(([id,cat,name,price,icon])=>({id,cat,name,price,icon,en:'',was:0,promo:'',img:'',out:false,mods:[]}))};
+let RAW='';
+const use=d=>{RAW=JSON.stringify(d);M=d.mv?d:{...d,...OFFICIAL,ordering:false};render()};
 let cached=null;try{cached=JSON.parse(localStorage.getItem('fm-pub-'+PUB)||'null')}catch(e){}
 if(cached)use(cached);
-const load=()=>rpc('pos_menu',{p_pub:PUB}).then(d=>{if(d&&d.cats){if(!M||JSON.stringify(d)!==JSON.stringify(M))use(d);try{localStorage.setItem('fm-pub-'+PUB,JSON.stringify(d))}catch(e){}}else if(!M)$('#menu').innerHTML='<p class="cur">المنيو راح ينزل قريباً.</p>'}).catch(()=>{if(!M)$('#menu').innerHTML='<p class="cur">ماكو نت. جرب مرة ثانية.</p>'});
+const load=()=>rpc('pos_menu',{p_pub:PUB}).then(d=>{if(d&&d.cats){if(!M||JSON.stringify(d)!==RAW)use(d);try{localStorage.setItem('fm-pub-'+PUB,JSON.stringify(d))}catch(e){}}else if(!M)$('#menu').innerHTML='<p class="cur">المنيو راح ينزل قريباً.</p>'}).catch(()=>{if(!M)$('#menu').innerHTML='<p class="cur">ماكو نت. جرب مرة ثانية.</p>'});
 load();setInterval(()=>{if(document.visibilityState==='visible')load()},60000);
 reveal();
 })();

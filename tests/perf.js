@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:1180,height:820}});await ctx.route(/^(?!http:\/\/localhost)/,r=>r.abort());
 const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
-await p.goto('http://localhost:8765/index.html');await p.waitForTimeout(800);
+await p.goto('http://localhost:8765/index.html');await p.waitForTimeout(800);await require('./sample')(p);
 // long-press on empty cart with promo
 await p.evaluate(()=>{const c=JSON.parse(localStorage.getItem('f2-cfg'));c.promos=[{id:'p1',name:'عرض',pct:50,cats:['c1'],items:[],days:[],from:'00:00',to:'23:59',on:true}];c.stock=[{id:'s1',name:'زيت',unit:'لتر',base:1e9,baseAt:0,low:5},{id:'s2',name:'حمص',unit:'كغم',base:1e9,baseAt:0,low:5}];c.items.forEach(i=>i.recipe=[{s:'s1',q:0.01},{s:'s2',q:0.02}]);localStorage.setItem('f2-cfg',JSON.stringify(c))});
 await p.reload();await p.waitForTimeout(600);

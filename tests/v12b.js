@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');
 const ok=(c,m)=>{console.log((c?'✅ ':'❌ ')+m);if(!c)process.exitCode=1};
 (async()=>{const b=await chromium.launch();
-const mk=async(opts={})=>{const ctx=await b.newContext({viewport:{width:1180,height:820},hasTouch:true,...opts});await ctx.route(/^(?!http:\/\/localhost)/,r=>{const u=r.request().url();if(/\/rest\/v1\/rpc\//.test(u))return r.fulfill({status:200,contentType:'application/json',body:u.endsWith('pos_pull')?'[]':'{}'});return r.abort()});const p=await ctx.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));await p.goto('http://localhost:8765/index.html');await p.waitForTimeout(700);return p};
+const mk=async(opts={})=>{const ctx=await b.newContext({viewport:{width:1180,height:820},hasTouch:true,...opts});await ctx.route(/^(?!http:\/\/localhost)/,r=>{const u=r.request().url();if(/\/rest\/v1\/rpc\//.test(u))return r.fulfill({status:200,contentType:'application/json',body:u.endsWith('pos_pull')?'[]':'{}'});return r.abort()});const p=await ctx.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));await p.goto('http://localhost:8765/index.html');await p.waitForTimeout(700);await require('./sample')(p);return p};
 let p=await mk();
 // split refund: total 3000, cash 1000 + card 2000; refund all → drawer only -1000
 await p.click('[data-i="i7"]');await p.click('#pay');await p.waitForTimeout(200);await p.click('#npok');await p.waitForTimeout(300);if(!(await p.$('#pm'))){await p.click('#pay');await p.waitForTimeout(200)}
